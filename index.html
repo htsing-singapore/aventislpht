@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Practical Generative AI &amp; Agentic AI for Working Professionals | Aventis Learning Group</title>
+<meta name="description" content="A 2-day hands-on classroom programme for busy professionals aged 40-60. Learn ChatGPT, Claude, NotebookLM and Agentic AI to cut office work from 8 hours to 3.">
+
+<style>
+
+  :root {
+    --pepsi-blue: #004b93;
+    --pepsi-blue-dark: #002d5c;
+    --pepsi-red: #e32934;
+    --pepsi-white: #ffffff;
+    --ink: #001b38;
+    --mist: #eef4fb;
+    --line: #cddcec;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    color: var(--ink);
+    background: var(--pepsi-white);
+    line-height: 1.55;
+  }
+
+  h1, h2, h3 {
+    font-family: Arial, sans-serif;
+    font-weight: 900;
+    letter-spacing: -0.01em;
+    text-transform: uppercase;
+    color: var(--pepsi-blue-dark);
+  }
+
+  h1 { font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.05; }
+  h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); margin-bottom: 1.2rem; }
+  h3 { font-size: 1.15rem; color: var(--pepsi-red); margin-bottom: 0.6rem; }
+
+  p { margin-bottom: 1rem; max-width: 68ch; }
+
+  ul { margin: 0 0 1rem 1.2rem; }
+  li { margin-bottom: 0.5rem; max-width: 62ch; }
+
+  section, header, footer { padding: 4.5rem 1.5rem; }
+
+  .inner { max-width: 960px; margin: 0 auto; }
+
+  /* ---------- HEADER ---------- */
+  .site-header {
+    background: var(--pepsi-blue);
+    padding: 1.2rem 1.5rem;
+    border-bottom: 6px solid var(--pepsi-red);
+  }
+  .header-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .brand-name {
+    color: var(--pepsi-white);
+    font-weight: 900;
+    font-size: 1.3rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .brand-tagline {
+    color: #b9d3ee;
+    font-size: 0.85rem;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    background: radial-gradient(circle at 15% 20%, var(--pepsi-blue) 0%, var(--pepsi-blue-dark) 60%);
+    color: var(--pepsi-white);
+    position: relative;
+    overflow: hidden;
+    padding: 5.5rem 1.5rem;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    right: -120px;
+    top: -120px;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: var(--pepsi-red);
+    opacity: 0.18;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    left: -80px;
+    bottom: -160px;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: var(--pepsi-white);
+    opacity: 0.06;
+  }
+  .hero-content { max-width: 720px; position: relative; }
+  .hero h1 { color: var(--pepsi-white); }
+  .hero-subheading {
+    font-size: 1.15rem;
+    color: #d6e6f8;
+    margin-top: 1rem;
+    max-width: 56ch;
+  }
+  .hero-highlights {
+    margin-top: 1.8rem;
+    list-style: none;
+    margin-left: 0;
+  }
+  .hero-highlights li {
+    padding-left: 1.6rem;
+    position: relative;
+    color: var(--pepsi-white);
+  }
+  .hero-highlights li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.5em;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--pepsi-red);
+  }
+  .hero-cta { margin-top: 2.2rem; }
+  .cta-line {
+    font-weight: 700;
+    color: var(--pepsi-white);
+    margin-bottom: 1rem;
+  }
+
+  .cta-buttons {
+    list-style: none;
+    margin-left: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+  }
+  .cta-buttons li {
+    background: var(--pepsi-red);
+    color: var(--pepsi-white);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    font-size: 0.85rem;
+    padding: 0.85rem 1.5rem;
+    border-radius: 999px;
+    margin-bottom: 0;
+  }
+  .hero .cta-buttons li:nth-child(2) { background: var(--pepsi-white); color: var(--pepsi-blue-dark); }
+  .hero .cta-buttons li:nth-child(3) { background: transparent; border: 2px solid var(--pepsi-white); color: var(--pepsi-white); }
+
+  /* ---------- GENERIC SECTIONS ---------- */
+  .course-overview,
+  .use-cases,
+  .learning-outcomes,
+  .why-aventis,
+  .trainer,
+  .faqs,
+  .registration { background: var(--pepsi-white); }
+
+  .why-now,
+  .why-genai,
+  .why-agentic,
+  .framework,
+  .course-outline,
+  .tools-covered,
+  .hands-on,
+  .who-should-attend,
+  .testimonials,
+  .course-details { background: var(--mist); }
+
+  .what-youll-learn { background: var(--pepsi-white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+  .overview-table, .details-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+  }
+  .overview-table th, .overview-table td,
+  .details-table th, .details-table td {
+    text-align: left;
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .overview-table th, .details-table th {
+    color: var(--pepsi-blue-dark);
+    width: 35%;
+    font-weight: 800;
+  }
+
+  .use-cases ul, .what-youll-learn ul, .learning-outcomes ul,
+  .who-should-attend ul, .why-aventis ul, .why-now ul {
+    list-style: none;
+    margin-left: 0;
+    display: grid;
+    gap: 0.9rem;
+  }
+  .use-cases li, .what-youll-learn li, .learning-outcomes li,
+  .who-should-attend li, .why-aventis li, .why-now li {
+    background: var(--pepsi-white);
+    border-left: 4px solid var(--pepsi-red);
+    padding: 0.9rem 1.1rem;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0,27,56,0.06);
+  }
+  .why-now li, .why-aventis li { background: var(--mist); }
+
+  .framework ul, .course-outline ul { list-style: none; margin-left: 0; }
+  .framework li {
+    background: var(--pepsi-white);
+    padding: 1rem 1.2rem;
+    border-radius: 4px;
+    margin-bottom: 0.8rem;
+    border-left: 4px solid var(--pepsi-blue);
+  }
+
+  .course-outline h3 {
+    background: var(--pepsi-blue);
+    color: var(--pepsi-white);
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    font-size: 0.95rem;
+  }
+  .course-outline ul {
+    background: var(--pepsi-white);
+    border-radius: 6px;
+    padding: 1.2rem 1.2rem 1.2rem 2rem;
+    margin-bottom: 1.5rem;
+    margin-left: 0;
+    list-style: disc;
+  }
+  .course-outline li { margin-left: 0.3rem; }
+
+  .tools-covered h3 { margin-top: 1.4rem; }
+  .tools-covered ul { list-style: none; margin-left: 0; display: flex; flex-wrap: wrap; gap: 0.7rem; }
+  .tools-covered li {
+    background: var(--pepsi-blue);
+    color: var(--pepsi-white);
+    padding: 0.5rem 1.1rem;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  blockquote {
+    background: var(--pepsi-white);
+    border-left: 4px solid var(--pepsi-red);
+    padding: 1.2rem 1.4rem;
+    border-radius: 4px;
+    margin-bottom: 1.2rem;
+    font-style: italic;
+  }
+  blockquote cite {
+    display: block;
+    margin-top: 0.6rem;
+    font-style: normal;
+    font-weight: 700;
+    color: var(--pepsi-blue-dark);
+    font-size: 0.9rem;
+  }
+
+  .faqs h3 { color: var(--pepsi-blue-dark); margin-top: 1.4rem; font-size: 1.05rem; text-transform: none; }
+
+  .registration, .closing-cta {
+    text-align: left;
+  }
+  .registration .cta-buttons, .closing-cta .cta-buttons {
+    margin-top: 1.5rem;
+  }
+
+  .closing-cta {
+    background: linear-gradient(135deg, var(--pepsi-blue-dark), var(--pepsi-blue));
+    color: var(--pepsi-white);
+  }
+  .closing-cta h2 { color: var(--pepsi-white); }
+  .closing-cta .cta-buttons li:nth-child(2) { background: var(--pepsi-white); color: var(--pepsi-blue-dark); }
+  .closing-cta .cta-buttons li:nth-child(3) { background: transparent; border: 2px solid var(--pepsi-white); color: var(--pepsi-white); }
+
+  .site-footer {
+    background: var(--pepsi-blue-dark);
+    color: #a9c7e6;
+    text-align: center;
+    font-size: 0.85rem;
+    padding: 2.5rem 1.5rem;
+  }
+  .site-footer p { max-width: none; margin: 0 auto 0.4rem; }
+
+  @media (max-width: 600px) {
+    section, header, footer { padding: 3rem 1.2rem; }
+    .cta-buttons { flex-direction: column; }
+    .cta-buttons li { width: 100%; text-align: center; }
+  }
+
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <p class="brand-name">Aventis Learning Group</p>
+    <p class="brand-tagline">Executive &amp; Professional Education, Singapore</p>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h1>Turn 8 Hours of Office Work Into 3 — Using AI You Already Have Access To</h1>
+    <p class="hero-subheading">Singapore's most practical classroom programme on Generative AI and Agentic AI — built for managers, executives and PMETs who are busy, not technical.</p>
+    <ul class="hero-highlights">
+      <li>2-day hands-on classroom workshop</li>
+      <li>No coding. No jargon. No prior AI experience needed</li>
+      <li>Learn ChatGPT, Claude, NotebookLM — and how AI Agents actually work</li>
+      <li>Walk away with frameworks you can use on Monday morning</li>
+    </ul>
+    <div class="hero-cta">
+      <p class="cta-line">Speak to Joel about the next available intake and your SkillsFuture funding eligibility.</p>
+      <ul class="cta-buttons">
+        <li>Call Aventis</li>
+        <li>WhatsApp Aventis</li>
+        <li>Submit an Enquiry</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="course-overview">
+  <div class="inner">
+    <h2>What This Programme Is — In Plain English</h2>
+    <p>This is not a theory class. It is not a marketing course. It is a practical, step-by-step workshop that shows you exactly how to use AI for the work you already do every day.</p>
+    <p>Reports. Emails. Meeting minutes. Proposals. Research. Spreadsheets. Presentations. If it currently eats up your afternoons, there is a good chance AI can help you do it faster — and this programme shows you how, one workflow at a time.</p>
+    <table class="overview-table">
+      <tr><th>Format</th><td>2-day, in-person classroom workshop</td></tr>
+      <tr><th>Who it's for</th><td>Managers, executives, PMETs and professionals aged 40–60</td></tr>
+      <tr><th>Technical background needed</th><td>None</td></tr>
+      <tr><th>What to bring</th><td>Your laptop</td></tr>
+      <tr><th>Tools covered</th><td>ChatGPT, Claude, NotebookLM, Gemini, Microsoft Copilot, and an introduction to AI Agents</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="why-now">
+  <div class="inner">
+    <h2>Why Learn AI Now, Not Later</h2>
+    <ul>
+      <li><strong>Your inbox isn't getting shorter.</strong> Emails, reports and meetings keep piling up — AI is the first real way to reduce the load, not just manage it.</li>
+      <li><strong>Your colleagues are already starting.</strong> The professionals who adopt AI early are the ones who look faster, sharper and more in control in meetings.</li>
+      <li><strong>The tools have matured.</strong> ChatGPT, Claude and NotebookLM are now reliable enough for real office work — not just experiments.</li>
+      <li><strong>Waiting has a cost.</strong> The gap between AI users and non-users at work is starting to show up in performance reviews, not just productivity.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="why-genai">
+  <div class="inner">
+    <h2>Why Generative AI Matters For Your Work</h2>
+    <p>Generative AI can draft, summarise, analyse and brainstorm almost as fast as you can describe the task. Used well, it becomes a fast, tireless assistant that never gets tired of a fourth revision.</p>
+    <ul>
+      <li>Draft a first version of a report in minutes, not hours</li>
+      <li>Summarise a 40-page document into one page you can actually use</li>
+      <li>Turn messy meeting notes into clear, organised minutes</li>
+      <li>Get a second opinion on a proposal before you send it upstairs</li>
+    </ul>
+  </div>
+</section>
+
+<section class="why-agentic">
+  <div class="inner">
+    <h2>Why Agentic AI Matters For Your Career</h2>
+    <p>Generative AI answers questions. Agentic AI completes tasks. An AI Agent can be given a goal — such as "research this topic and prepare a summary" — and carry out the steps needed to get it done, with far less hand-holding from you.</p>
+    <p>This is the next wave after ChatGPT, and very few working professionals in Singapore have hands-on experience with it yet. This programme gives you an early, practical head start.</p>
+  </div>
+</section>
+
+<section class="what-youll-learn">
+  <div class="inner">
+    <h2>What You Will Actually Learn</h2>
+    <ul>
+      <li>How to write prompts that get useful results the first time, not the fifth</li>
+      <li>How to use ChatGPT, Claude and NotebookLM for different kinds of office work</li>
+      <li>How to summarise long documents, reports and research papers accurately</li>
+      <li>How to draft reports, proposals and presentations faster without losing your voice</li>
+      <li>How to turn meeting recordings and notes into clean, shareable minutes</li>
+      <li>How to use spreadsheets and data tools alongside AI for faster analysis</li>
+      <li>How AI Agents work, and where they fit into your daily workflow</li>
+      <li>A simple framework to decide which AI tool to use for which task</li>
+    </ul>
+  </div>
+</section>
+
+<section class="use-cases">
+  <div class="inner">
+    <h2>Business Use Cases You'll Practise in Class</h2>
+    <ul>
+      <li><strong>Reports:</strong> Turn bullet-point notes into a polished first draft</li>
+      <li><strong>Presentations:</strong> Structure a deck from a rough idea in minutes</li>
+      <li><strong>Proposals:</strong> Draft, refine and tighten client or management proposals</li>
+      <li><strong>Meeting minutes:</strong> Convert raw notes into clear action items</li>
+      <li><strong>Research:</strong> Get a fast, organised summary of a new topic</li>
+      <li><strong>Document summaries:</strong> Condense long PDFs and reports for busy stakeholders</li>
+      <li><strong>Spreadsheets:</strong> Use AI to speed up formulas, analysis and clean-up</li>
+      <li><strong>Brainstorming:</strong> Generate and filter ideas faster with an AI thinking partner</li>
+      <li><strong>Workflow automation:</strong> A first look at connecting tasks together with AI Agents</li>
+    </ul>
+  </div>
+</section>
+
+<section class="framework">
+  <div class="inner">
+    <h2>The Aventis AI Productivity Framework</h2>
+    <p>Rather than teaching you isolated tricks, this programme is built around one repeatable framework you can apply to almost any task at work.</p>
+    <ul>
+      <li><strong>Step 1 — Clarify:</strong> Define exactly what output you need before you prompt</li>
+      <li><strong>Step 2 — Instruct:</strong> Write a clear, structured prompt using our templates</li>
+      <li><strong>Step 3 — Refine:</strong> Guide the AI through revisions efficiently, not endlessly</li>
+      <li><strong>Step 4 — Verify:</strong> Check accuracy and add your own judgement before use</li>
+      <li><strong>Step 5 — Reuse:</strong> Save and adapt your best prompts for next time</li>
+    </ul>
+  </div>
+</section>
+
+<section class="course-outline">
+  <div class="inner">
+    <h2>2-Day Course Outline</h2>
+    <h3>Day 1 — Generative AI for Daily Work</h3>
+    <ul>
+      <li>Getting comfortable with ChatGPT, Claude and NotebookLM</li>
+      <li>Prompting fundamentals — the Clarify-Instruct-Refine-Verify framework</li>
+      <li>Hands-on: drafting reports, proposals and emails</li>
+      <li>Hands-on: summarising documents and research</li>
+      <li>Hands-on: turning meeting notes into clean minutes</li>
+    </ul>
+    <h3>Day 2 — Advanced Workflows and Agentic AI</h3>
+    <ul>
+      <li>Using Gemini and Microsoft Copilot alongside your existing tools</li>
+      <li>Introduction to AI Agents and multi-agent workflows</li>
+      <li>Hands-on: building your first simple automated workflow</li>
+      <li>Building your personal AI productivity playbook</li>
+      <li>Q&amp;A and individual troubleshooting</li>
+    </ul>
+  </div>
+</section>
+
+<section class="learning-outcomes">
+  <div class="inner">
+    <h2>By The End of This Programme, You Will Be Able To</h2>
+    <ul>
+      <li>Complete common office tasks significantly faster using AI</li>
+      <li>Choose the right AI tool for the right task with confidence</li>
+      <li>Write prompts that produce usable results without endless back-and-forth</li>
+      <li>Explain what Agentic AI is and how it applies to your work</li>
+      <li>Bring a ready-to-use AI workflow back to your team</li>
+    </ul>
+  </div>
+</section>
+
+<section class="tools-covered">
+  <div class="inner">
+    <h2>Tools Covered in Class</h2>
+    <h3>Core Tools</h3>
+    <ul>
+      <li>ChatGPT</li>
+      <li>Claude</li>
+      <li>NotebookLM</li>
+    </ul>
+    <h3>Also Introduced</h3>
+    <ul>
+      <li>Gemini</li>
+      <li>Microsoft Copilot</li>
+    </ul>
+    <h3>Looking Ahead</h3>
+    <ul>
+      <li>Agentic AI and AI Agents</li>
+      <li>Multi-agent workflows</li>
+    </ul>
+  </div>
+</section>
+
+<section class="hands-on">
+  <div class="inner">
+    <h2>This Is a Hands-On Classroom, Not a Lecture</h2>
+    <p>You will work on your own laptop throughout the two days, using real workplace examples — not generic textbook exercises. Our trainers guide you step by step, so you leave each session having actually produced something useful.</p>
+    <ul>
+      <li>Small class sizes for individual guidance</li>
+      <li>Real work examples, not abstract theory</li>
+      <li>Step-by-step, follow-along instructions</li>
+      <li>Take-home prompt templates and a course workbook</li>
+    </ul>
+  </div>
+</section>
+
+<section class="who-should-attend">
+  <div class="inner">
+    <h2>Who Should Attend</h2>
+    <ul>
+      <li>Managers and executives who write reports, proposals and presentations regularly</li>
+      <li>PMETs looking to stay ahead as AI adoption grows in the workplace</li>
+      <li>Professionals with little or no technical background</li>
+      <li>Anyone who feels overwhelmed by emails, meetings and information overload</li>
+      <li>Team leads who want to bring practical AI skills back to their department</li>
+    </ul>
+  </div>
+</section>
+
+<section class="why-aventis">
+  <div class="inner">
+    <h2>Why Learn With Aventis</h2>
+    <ul>
+      <li>An established executive education provider trusted by professionals across Singapore</li>
+      <li>Practical, classroom-based training — not a pre-recorded video course</li>
+      <li>Programmes designed for busy, experienced professionals, not fresh graduates</li>
+      <li>Ongoing support and guidance beyond just the two days in class</li>
+    </ul>
+  </div>
+</section>
+
+<section class="trainer">
+  <div class="inner">
+    <h2>Your Trainer</h2>
+    <p>This programme is led by an experienced corporate trainer who specialises in making AI approachable for non-technical professionals. Expect a practical, patient, no-jargon teaching style focused on real workplace results rather than technical depth for its own sake.</p>
+  </div>
+</section>
+
+<section class="testimonials">
+  <div class="inner">
+    <h2>What Past Participants Say</h2>
+    <blockquote>
+      <p>"[Testimonial placeholder — participant feedback to be added]"</p>
+      <cite>— Participant name, designation, company</cite>
+    </blockquote>
+    <blockquote>
+      <p>"[Testimonial placeholder — participant feedback to be added]"</p>
+      <cite>— Participant name, designation, company</cite>
+    </blockquote>
+  </div>
+</section>
+
+<section class="faqs">
+  <div class="inner">
+    <h2>Frequently Asked Questions</h2>
+    <h3>Do I need any technical background?</h3>
+    <p>No. This programme is designed specifically for professionals with no coding or technical experience.</p>
+    <h3>What should I bring?</h3>
+    <p>Just your laptop. All accounts and tools needed for class will be set up with guidance on Day 1.</p>
+    <h3>Is this course eligible for SkillsFuture funding?</h3>
+    <p>Funding eligibility depends on your profile and current schemes. Contact Joel and he will check your eligibility for you.</p>
+    <h3>Will this course teach me to code AI Agents?</h3>
+    <p>No coding is required. You will learn how AI Agents work and how to use them practically, without needing to build them from scratch.</p>
+    <h3>Is lunch provided?</h3>
+    <p>Yes — buffet lunch is provided on both training days, along with refreshments and networking time with fellow participants.</p>
+  </div>
+</section>
+
+<section class="course-details">
+  <div class="inner">
+    <h2>Course Details</h2>
+    <table class="details-table">
+      <tr><th>Duration</th><td>2 days, classroom-based</td></tr>
+      <tr><th>Meals</th><td>Buffet lunch and refreshments provided</td></tr>
+      <tr><th>Class format</th><td>Hands-on, laptop required, small group guidance</td></tr>
+      <tr><th>Funding</th><td>Contact Joel to check your SkillsFuture / WSQ eligibility</td></tr>
+      <tr><th>Next intake</th><td>Contact Aventis for the next available date</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="registration">
+  <div class="inner">
+    <h2>Reserve Your Seat</h2>
+    <p>Seats for each intake are limited to keep the class hands-on and personal. The best way to confirm the right intake for you — and check your funding eligibility — is to speak with Joel directly.</p>
+    <ul class="cta-buttons">
+      <li>Call Aventis</li>
+      <li>WhatsApp Aventis</li>
+      <li>Submit an Enquiry Form</li>
+    </ul>
+  </div>
+</section>
+
+<section class="closing-cta">
+  <div class="inner">
+    <h2>You Don't Need to Be Technical to Get Ahead With AI — You Just Need the Right 2 Days</h2>
+    <p>Reports, emails, meetings and proposals aren't going away. But the time you spend on them can shrink dramatically once you know how to work with AI the right way.</p>
+    <p>Contact Aventis today and speak with Joel about the next available intake, class sizes, and your funding eligibility.</p>
+    <ul class="cta-buttons">
+      <li>Call Aventis Now</li>
+      <li>WhatsApp Aventis Now</li>
+      <li>Submit Your Enquiry</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <p>Aventis Learning Group — Executive &amp; Professional Education, Singapore</p>
+  <p>Contact us to learn more about upcoming intakes, in-house training, and funding options.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "aventis-ai-landing",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing page for Aventis Learning Group's Generative AI & Agentic AI classroom programme",
+  "scripts": {
+    "dev": "npx serve ."
+  }
+}
